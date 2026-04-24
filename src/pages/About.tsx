@@ -1,13 +1,40 @@
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { SplineScene } from '../components/SplineScene';
 import { StaticHero } from '../components/StaticHero';
 import { Target, Zap, Shield, FileCode2, Brain, Cpu, Network, Bot, Layers } from 'lucide-react';
+
+const engagementProtocol = [
+    {
+        step: "01",
+        title: "Discovery & Scoping",
+        icon: <Target className="w-8 h-8 text-agency-red" />,
+        description: "We begin by embedding with your team to perform a comprehensive audit of your existing workflows, data infrastructure, and business objectives. The goal is to identify high-impact automation opportunities."
+    },
+    {
+        step: "02",
+        title: "System Design & Prototyping",
+        icon: <Layers className="w-8 h-8 text-agency-red" />,
+        description: "Our architects design a bespoke AI system, outlining the agent architecture, data pipelines, and security protocols. We build and test a functional prototype to validate the core mechanics."
+    },
+    {
+        step: "03",
+        title: "MVP Deployment & Iteration",
+        icon: <Zap className="w-8 h-8 text-agency-red" />,
+        description: "We deploy a Minimum Viable Product (MVP) into a live environment to gather real-world performance data. This data informs rapid, iterative improvements to the system's capabilities and efficiency."
+    },
+    {
+        step: "04",
+        title: "Scaling & Enterprise Integration",
+        icon: <Network className="w-8 h-8 text-agency-red" />,
+        description: "Once the MVP has proven its ROI, we scale the solution, hardening the infrastructure for enterprise-grade reliability and integrating it deeply with your existing software stack."
+    }
+];
 
 export default function About() {
   return (
     <div className="w-full">
       {/* Header */}
-      <section className="relative min-h-[70vh] pt-12 pb-20 border-b border-agency-darkred overflow-hidden">
+      <section className="relative min-h-[70vh] pt-12 md:10 pb-25 border-b border-agency-darkred overflow-hidden">
         <div className="absolute inset-0 bg-agency-black bg-[radial-gradient(#3D0000_1px,transparent_1px)] bg-size-[32px_32px] opacity-20"></div>
 
         {/* Spline Full Background with Static Fallback */}
@@ -167,6 +194,8 @@ export default function About() {
                                const hiddenYs = [50,100,150,200];
                                return (
                                <motion.circle key={`p1-${i}`} r="3" fill="#CC0000"
+                                  cx={20}
+                                  cy={inputYs[i]}
                                   animate={{ cx: [20, 150], cy: [inputYs[i], hiddenYs[i]], opacity: [0.8, 0] }}
                                   transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.5, ease: 'linear' }}
                                />
@@ -177,6 +206,8 @@ export default function About() {
                                const outputYs = [80,160];
                                return (
                                <motion.circle key={`p2-${i}`} r="3" fill="#CC0000"
+                                  cx={150}
+                                  cy={hiddenYs[i]}
                                   animate={{ cx: [150, 280], cy: [hiddenYs[i], outputYs[i]], opacity: [0.8, 0] }}
                                   transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.6 + 0.8, ease: 'linear' }}
                                />
