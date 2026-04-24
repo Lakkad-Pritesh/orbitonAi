@@ -57,7 +57,7 @@ export default function About() {
         <div className="absolute inset-0 bg-black/70"></div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10" >
-          <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight mb-12 sm:mb-16 text-center">Core System <span className="text-agency-red">Values</span></h2>
+          <h2 className="text-2xl sm:text-3xl font-bold uppercase tracking-tight mb-10 sm:mb-16 text-center">Core System <span className="text-agency-red">Values</span></h2>
         
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-agency-darkred/50 border border-agency-darkred relative z-10">
            <div className="bg-black p-6 sm:p-12 group hover:bg-agency-darkred/10 transition-all duration-300">
